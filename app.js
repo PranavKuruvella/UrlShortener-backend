@@ -2,8 +2,9 @@ import express from 'express';
 import { nanoid } from 'nanoid';
 import dotenv from 'dotenv';
 import cors from 'cors';
-import shortUrlSchema from './src/models/shotUrl.model.js';
-import connectDb from './src/config/mongo.config.js';
+import shortUrlSchema from './src/models/shotUrl.model.js'; //shorturl schema -- to save into db
+import connectDb from './src/config/mongo.config.js'; //build connection to db
+import shortUrl from './src/routes/shortUrl.route.js'; //post route to save into db
 
 dotenv.config();
 
@@ -21,42 +22,7 @@ app.listen(PORT, () => {
 });
 
 //Create short URL
-app.post('/api/create', async (req, res) => {
-  try {
-
-    const { url } = req.body;
-
-    if (!url) {
-      return res.status(400).json({ error: 'URL is required' });
-    }
-
-    // ✅ Validate URL format
-    try {
-      new URL(url); // Throws if invalid
-    } catch (error) {
-      return res.status(400).json({ error: 'Invalid URL format' });
-    }
-
-    // ✅ Create short URL
-    const shortUrl = nanoid(7);
-
-    const newUrl = new shortUrlSchema({
-      full_url: url,
-      short_url: shortUrl,
-    });
-
-    await newUrl.save();
-
-    return res.status(201).json({
-      shortUrl: shortUrl,
-      fullUrl: url,
-      message: 'Short URL created successfully',
-    });
-  } catch (error) {
-    console.error('Error creating short URL:', error);
-    res.status(500).json({ error: 'Internal server error' });
-  }
-});
+app.use('/api/create',shortUrl); //sends post req to save into db
 
 //redirect url
 app.get("/:id",async(req,res)=>{
