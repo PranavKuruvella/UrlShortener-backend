@@ -5,6 +5,7 @@ import cors from 'cors';
 import shortUrlSchema from './src/models/shotUrl.model.js'; //shorturl schema -- to save into db
 import connectDb from './src/config/mongo.config.js'; //build connection to db
 import shortUrl from './src/routes/shortUrl.route.js'; //post route to save into db
+import redirectUrl from './src/routes/redirectUrl.route.js'
 
 dotenv.config();
 
@@ -24,14 +25,5 @@ app.listen(PORT, () => {
 //Create short URL
 app.use('/api/create',shortUrl); //sends post req to save into db
 
-//redirect url
-app.get("/:id",async(req,res)=>{
-  const {id} = req.params
-  const url = await shortUrlSchema.findOne({short_url:id})
-  if(url){
-    res.redirect(url.full_url)
-
-  }else{
-    res.status(404).send("not found")
-  }
-})
+//redirect url - make it more specific to avoid conflicts
+app.use("/",redirectUrl)
