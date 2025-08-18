@@ -6,6 +6,7 @@ import shortUrlSchema from './src/models/shotUrl.model.js'; //shorturl schema --
 import connectDb from './src/config/mongo.config.js'; //build connection to db
 import shortUrl from './src/routes/shortUrl.route.js'; //post route to save into db
 import redirectUrl from './src/routes/redirectUrl.route.js'
+import { errorHandler } from './src/utils/errorHandler.js';
 
 dotenv.config();
 
@@ -27,3 +28,10 @@ app.use('/api/create',shortUrl); //sends post req to save into db
 
 //redirect url - make it more specific to avoid conflicts
 app.use("/",redirectUrl)
+
+
+
+
+
+//errorhandling
+app.use(errorHandler)
