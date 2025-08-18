@@ -1,6 +1,6 @@
 import shortUrl from "../models/shotUrl.model.js";
 
 export const getShortUrl = async(id)=>{ //id from redirectUrl.controller as url -> shorturl ani ardham
-  const result = await shortUrl.findOne({short_url : id})
+  const result = await shortUrl.findOneAndUpdate({short_url : id},{$inc:{clicks:1}}) //shorturl tho click chesthe db ki req pampisthunam ga...so yevaro click chesaru ani ardham so we increment clicks!
   return result
 }
