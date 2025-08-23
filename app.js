@@ -13,7 +13,7 @@ dotenv.config();
 const app = express();
 
 // ✅ Middleware
-app.use(cors());
+app.use(cors()); //form anedhi react lo undhi which is loca.....5... but local...3000 ki manam req pampiyali but by default express doesnt allow it so we use cors! simple
 app.use(express.json()); // for parsing application/json
 app.use(express.urlencoded({ extended: true })); // for parsing application/x-www-form-urlencoded
 
