@@ -1,7 +1,8 @@
 
-import { createUser, findUserByEmail } from "../dao/userAuth.dao.js"
-import { ConflictError } from "../utils/errorHandler.js"
+import { createUser, findUserByEmail, findUserByEmailWithPassword } from "../dao/userAuth.dao.js"
+import { ConflictError,UnauthorizedError } from "../utils/errorHandler.js"
 import { signToken } from "../utils/helper.js"
+import bcrypt from "bcrypt"
 
 export const registerUserInDb = async (name, email, password) => {
   const user = await findUserByEmail(email)
@@ -11,3 +12,19 @@ export const registerUserInDb = async (name, email, password) => {
   const token = signToken({ id: newUser._id })
   return token
 }
+
+export const loginUserWithDb = async (email, password) => {
+  const user = await findUserByEmailWithPassword(email);
+
+  if (!user) {
+    throw new UnauthorizedError('Invalid email or password');
+  }
+
+  const isPasswordMatch = await bcrypt.compare(password, user.password);
+  if (!isPasswordMatch) {
+    throw new UnauthorizedError('Invalid email or password');
+  }
+
+  const token = signToken({ id: user._id }); // Generate JWT
+  return token;
+};

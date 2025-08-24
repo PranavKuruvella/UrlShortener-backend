@@ -14,7 +14,7 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
-    select: false,
+    select: false, //by default doc ni find chesthe andhulo password kanipinchadhu better for security
   },
   avatar: {
     type: String,

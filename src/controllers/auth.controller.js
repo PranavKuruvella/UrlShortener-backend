@@ -1,5 +1,5 @@
 import wrapAsync from "../utils/tryCatchwrapper.js"
-import { registerUserInDb } from "../services/auth.service.js"
+import { registerUserInDb,loginUserWithDb } from "../services/auth.service.js"
 import { cookieOptions } from "../config/cookieOptions.config.js"
 import { BadRequestError } from "../utils/errorHandler.js"
 
@@ -21,7 +21,14 @@ export const registerUser = wrapAsync(async (req, res) => {
 })
 
 export const loginUser = wrapAsync(async (req, res) => {
-  res.send("login")
+  const {email,password} = req.body
+  const token = await loginUserWithDb(email,password)
 
+  res.cookie("accessToken", token, cookieOptions)
+  res.status(201).json({
+    success: true,
+    message: "Login Successful",
+    token
+  })
 })
 
