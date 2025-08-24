@@ -1,5 +1,6 @@
-import { saveShortUrl } from "../dao/shortUrl.dao.js";
+import { getCustomSlug, saveShortUrl } from "../dao/shortUrl.dao.js";
 import shortUrlSchema from "../models/shotUrl.model.js"; // Adjust the path as needed
+import { ConflictError } from "../utils/errorHandler.js";
 import { generateNanoid } from "../utils/helper.js";
 
 export const createShortUrlWithoutUser = async(url)=>{
@@ -9,9 +10,14 @@ export const createShortUrlWithoutUser = async(url)=>{
     await saveShortUrl(url,shortUrl)
     return shortUrl;
 }
-export const createShortUrlWithUser = async(url,userId)=>{
-    //Create short URL
-    const shortUrl = generateNanoid(7) //generates nanoid
+export const createShortUrlWithUser = async(url,userId,slug = null)=>{
+    
+    if(slug) {
+        const exist = await getCustomSlug(slug)
+        if(exist) throw new ConflictError("This Custom Url already Exist")
+    }
+        
+    const shortUrl = slug || generateNanoid(7) //slug unte slug ledha shortUrl from nanoid
     await saveShortUrl(url,shortUrl,userId)
     return shortUrl;
 }

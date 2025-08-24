@@ -12,6 +12,9 @@ export const registerUser = wrapAsync(async (req, res) => {
   }
 
   const token = await registerUserInDb(name, email, password)
+  
+  req.user = user; // attach user to request for next middleware/controllers and no checking for further req
+
   res.cookie("accessToken", token, cookieOptions)
   res.status(201).json({
     success: true,
@@ -22,7 +25,9 @@ export const registerUser = wrapAsync(async (req, res) => {
 
 export const loginUser = wrapAsync(async (req, res) => {
   const {email,password} = req.body
-  const token = await loginUserWithDb(email,password)
+  const {token,user} = await loginUserWithDb(email,password) //token and user -- token cookie lo , user req lo
+
+  req.user = user; // attach user to request for next middleware/controllers and no checking for further req
 
   res.cookie("accessToken", token, cookieOptions)
   res.status(201).json({

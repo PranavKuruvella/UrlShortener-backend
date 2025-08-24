@@ -8,6 +8,8 @@ import shortUrl from './src/routes/shortUrl.route.js'; //post route to save into
 import authRoute from './src/routes/auth.route.js'; 
 import redirectUrl from './src/routes/redirectUrl.route.js'
 import { errorHandler } from './src/utils/errorHandler.js';
+import cookieParser from 'cookie-parser';
+import { attachUser } from './src/utils/attachUser.js'; //check why this file is been used as middleware
 
 dotenv.config();
 
@@ -17,12 +19,16 @@ const app = express();
 app.use(cors()); //form anedhi react lo undhi which is loca.....5... but local...3000 ki manam req pampiyali but by default express doesnt allow it so we use cors! simple
 app.use(express.json()); // for parsing application/json
 app.use(express.urlencoded({ extended: true })); // for parsing application/x-www-form-urlencoded
+app.use(cookieParser())
 
 const PORT = process.env.PORT || 3000;
 connectDb();
 app.listen(PORT, () => {
   console.log(`🚀 Server is running on http://localhost:${PORT}`);
 });
+
+//middleware
+app.use(attachUser)
 
 //Create short URL
 app.use('/api/auth',authRoute); //authentication kosam

@@ -1,11 +1,12 @@
 import express from "express";
-import { createShortUrlWithoutUser } from "../services/shortUrl.service.js";
+import { createShortUrlWithoutUser, createShortUrlWithUser } from "../services/shortUrl.service.js";
 import { BadRequestError } from '../utils/errorHandler.js'
 import wrapAsync from "../utils/tryCatchwrapper.js";
 
 export const createShortUrl = wrapAsync(async (req, res) => {
-  const { url } = req.body;
-  if (!url) {
+  const data = req.body;
+  let shortUrl;
+  if (!data.url) {
     // Use your custom error here
     throw (new BadRequestError("URL is required"));
     //we know this err kabbati custom class ki pampisthunam
@@ -13,12 +14,15 @@ export const createShortUrl = wrapAsync(async (req, res) => {
 
   // Validate URL format
   try {
-    new URL(url);
+    new URL(data.url);
   } catch {
     throw (new BadRequestError("Invalid URL format"));//we know this err kabbati custom class ki pampisthunam
   }
-
-  const shortUrl = await createShortUrlWithoutUser(url);
+  if (req.user) {
+    shortUrl = await createShortUrlWithUser(data.url, req.user._id, data.slug);
+  } else {
+    shortUrl = await createShortUrlWithoutUser(data.url);
+  }
 
   return res.status(201).json({ shortUrl: process.env.APP_URL + shortUrl });
 

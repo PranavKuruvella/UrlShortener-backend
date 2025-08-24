@@ -26,5 +26,5 @@ export const loginUserWithDb = async (email, password) => {
   }
 
   const token = signToken({ id: user._id }); // Generate JWT
-  return token;
+  return {token,user};
 };

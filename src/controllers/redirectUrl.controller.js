@@ -5,10 +5,9 @@ export const redirectFromShortUrl = wrapAsync(async (req, res) => {
   const { id } = req.params;
   const url = await getShortUrl(id); // Get from DB
 
-  if (url) {
-    res.redirect(url.full_url); // Redirect to the full URL
-  } else {
+  if (!url) {
     throw new Error("Short Url not found") // No match in DB && general error kadha
   }
-
+  
+  res.redirect(url.full_url); // Redirect to the full URL
 });
