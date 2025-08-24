@@ -5,6 +5,7 @@ import cors from 'cors';
 import shortUrlSchema from './src/models/shotUrl.model.js'; //shorturl schema -- to save into db
 import connectDb from './src/config/mongo.config.js'; //build connection to db
 import shortUrl from './src/routes/shortUrl.route.js'; //post route to save into db
+import authRoute from './src/routes/auth.route.js'; 
 import redirectUrl from './src/routes/redirectUrl.route.js'
 import { errorHandler } from './src/utils/errorHandler.js';
 
@@ -24,6 +25,7 @@ app.listen(PORT, () => {
 });
 
 //Create short URL
+app.use('/api/auth',authRoute); //authentication kosam
 app.use('/api/create',shortUrl); //sends post req to save into db
 
 //redirect url - make it more specific to avoid conflicts
