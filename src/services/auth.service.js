@@ -1,6 +1,6 @@
 
 import { createUser, findUserByEmail, findUserByEmailWithPassword } from "../dao/userAuth.dao.js"
-import { ConflictError,UnauthorizedError } from "../utils/errorHandler.js"
+import { ConflictError, UnauthorizedError } from "../utils/errorHandler.js"
 import { signToken } from "../utils/helper.js"
 import bcrypt from "bcrypt"
 
@@ -10,11 +10,11 @@ export const registerUserInDb = async (name, email, password) => {
 
   const newUser = await createUser({ name, email, password }) //edhi kuda same we need as keyVal pairs to save
   const token = signToken({ id: newUser._id })
-  return {token, user: newUser}
+  return { token, user: newUser }
 }
 
 export const loginUserWithDb = async (email, password) => {
-  const user = await findUserByEmailWithPassword(email);
+  const user = await findUserByEmailWithPassword(email); //password is added here..we need to remove it else it can go to client side
 
   if (!user) {
     throw new UnauthorizedError('Invalid email or password');
@@ -26,5 +26,9 @@ export const loginUserWithDb = async (email, password) => {
   }
 
   const token = signToken({ id: user._id }); // Generate JWT
-  return {token,user};
+
+  // remove password before returning user object
+  const { password: _, ...safeUser } = user.toObject();
+
+  return { token, user: safeUser };
 };

@@ -5,7 +5,7 @@ export const findUserByEmail = async (email) => {
   return await User.findOne({ email }); //mongo ki as a keyval kavali to check becomes { email: "john@example.com" }
 };
 
-export const findUserByEmailWithPassword = async (email) => {
+export const  findUserByEmailWithPassword = async (email) => {
   return await User.findOne({ email }).select('+password'); // nrml ga rasthe..as user model lo select:false ani rasam so... elanti fn tho doc return chesthe from Db default ga password field radhu..so we need to add...this is better practice
 };
 
