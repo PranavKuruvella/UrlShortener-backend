@@ -11,7 +11,7 @@ export const registerUser = wrapAsync(async (req, res) => {
     throw new BadRequestError("Name, email, and password are required")
   }
 
-  const token = await registerUserInDb(name, email, password)
+  const {token, user} = await registerUserInDb(name, email, password)
   
   req.user = user; // attach user to request for next middleware/controllers and no checking for further req
 

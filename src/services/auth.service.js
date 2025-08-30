@@ -10,7 +10,7 @@ export const registerUserInDb = async (name, email, password) => {
 
   const newUser = await createUser({ name, email, password }) //edhi kuda same we need as keyVal pairs to save
   const token = signToken({ id: newUser._id })
-  return token
+  return {token, user: newUser}
 }
 
 export const loginUserWithDb = async (email, password) => {
