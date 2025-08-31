@@ -2,7 +2,7 @@ import express from 'express';
 import { nanoid } from 'nanoid';
 import dotenv from 'dotenv';
 import cors from 'cors';
-import shortUrlSchema from './src/models/shotUrl.model.js'; //shorturl schema -- to save into db
+import shortUrlSchema from './src/models/shortUrl.model.js'; //shorturl schema -- to save into db
 import connectDb from './src/config/mongo.config.js'; //build connection to db
 import shortUrl from './src/routes/shortUrl.route.js'; //post route to save into db
 import authRoute from './src/routes/auth.route.js'; 

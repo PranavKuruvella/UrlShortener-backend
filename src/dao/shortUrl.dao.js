@@ -1,4 +1,4 @@
-import shortUrlSchema from "../models/shotUrl.model.js";
+import shortUrlSchema from "../models/shortUrl.model.js";
 import { ConflictError } from "../utils/errorHandler.js";
 
 export const saveShortUrl = async(url,shortUrl,userId)=>{

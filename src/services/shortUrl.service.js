@@ -1,5 +1,5 @@
 import { getCustomSlug, saveShortUrl } from "../dao/shortUrl.dao.js";
-import shortUrlSchema from "../models/shotUrl.model.js"; // Adjust the path as needed
+import shortUrlSchema from "../models/shortUrl.model.js"; // Adjust the path as needed
 import { ConflictError } from "../utils/errorHandler.js";
 import { generateNanoid } from "../utils/helper.js";
 
