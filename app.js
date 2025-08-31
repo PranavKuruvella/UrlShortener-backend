@@ -10,6 +10,7 @@ import redirectUrl from './src/routes/redirectUrl.route.js'
 import { errorHandler } from './src/utils/errorHandler.js';
 import cookieParser from 'cookie-parser';
 import { attachUser } from './src/utils/attachUser.js'; //check why this file is been used as middleware
+import UserRoute from './src/routes/user.route.js';
 
 dotenv.config();
 
@@ -35,6 +36,7 @@ app.use(attachUser)
 
 //Create short URL
 app.use('/api/auth',authRoute); //authentication kosam
+app.use('/api/user',UserRoute); 
 app.use('/api/create',shortUrl); //sends post req to save into db
 
 //redirect url - make it more specific to avoid conflicts

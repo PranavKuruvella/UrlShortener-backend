@@ -1,5 +1,6 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcrypt"
+import shortUrl from "../models/shotUrl.model.js"
 
 export const findUserByEmail = async (email) => {
   return await User.findOne({ email }); //mongo ki as a keyval kavali to check becomes { email: "john@example.com" }
@@ -26,3 +27,7 @@ export const createUser = async ({ name, email, password }) => {
 
   return await user.save();
 };
+
+export const getAllUserUrlsDao = async(id)=>{
+  return await shortUrl.find({user:id})
+}
