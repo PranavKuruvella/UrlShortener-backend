@@ -1,19 +1,19 @@
 import { verifyToken } from '../utils/helper.js';  // your JWT verify helper
-import { findUserById } from '../services/userService.js'; // your DB call
+import { findUserById } from '../dao/userAuth.dao.js'; // your DB call
 import { UnauthorizedError } from '../utils/errorHandler.js'; // your custom error class
 
 export const authMiddleware = async (req, res, next) => {
   try {
     const token = req.cookies?.accessToken;
     if (!token) {
-      throw new UnauthorizedError('Unauthorized: No token provided');
+      throw new UnauthorizedError('Unauthorized');
     }
 
     const decoded = verifyToken(token);  // usually jwt.verify(token, secret)
     const user = await findUserById(decoded);
 
     if (!user) {
-      throw new UnauthorizedError('Unauthorized: User not found');
+      throw new UnauthorizedError('Unauthorized');
     }
 
     req.user = user; // attach user to request for next middleware/controllers and no checking for further req

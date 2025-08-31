@@ -38,3 +38,7 @@ export const loginUser = wrapAsync(async (req, res) => {
   })
 })
 
+
+export const getCurrUser = wrapAsync(async (req, res) => {
+  res.status(200).json({ user: req.user })
+})
